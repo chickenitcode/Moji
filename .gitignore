@@ -1,5 +1,6 @@
 node_modules/
 .env
+Lesson.md
 !.env.example
 jsconfig.json
 

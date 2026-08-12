@@ -1,31 +1,31 @@
 # Moji — Realtime Chat App
 
-Ứng dụng chat realtime hỗ trợ tin nhắn 1-1, nhóm, kết bạn và trạng thái online. Repo gồm **frontend** (React + Vite) và **backend** (Express + Socket.IO + MongoDB).
+A realtime chat application supporting 1-1 messages, group chats, friends, and online status. The repo contains **frontend** (React + Vite) and **backend** (Express + Socket.IO + MongoDB).
 
 **Repo:** [github.com/chickenitcode/Moji](https://github.com/chickenitcode/Moji)
 
 ---
 
-## Tính năng
+## Features
 
-- Đăng ký / đăng nhập / đăng xuất (JWT + refresh token qua cookie)
-- Chat trực tiếp (direct) và chat nhóm (group)
-- Gửi tin nhắn realtime qua Socket.IO
-- Kết bạn: gửi, chấp nhận, từ chối lời mời
-- Trạng thái online / offline
-- Đánh dấu đã xem, đếm tin chưa đọc
-- Upload avatar (Cloudinary)
-- Gửi ảnh trong tin nhắn
+- Sign up / sign in / sign out (JWT + refresh token via cookie)
+- Direct chat and group chat
+- Realtime messaging via Socket.IO
+- Friends: send, accept, decline requests
+- Online / offline status
+- Read receipts, unread message count
+- Avatar upload (Cloudinary)
+- Send images in messages
 - Emoji picker
 - Dark / light theme
-- Infinite scroll lịch sử tin nhắn
-- Swagger API docs tại `/api-docs`
+- Infinite scroll message history
+- Swagger API docs at `/api-docs`
 
 ---
 
 ## Tech stack
 
-| Layer | Công nghệ |
+| Layer | Technology |
 | --- | --- |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, Zustand, React Router, Axios, Socket.IO Client, Zod, React Hook Form, shadcn/ui (Radix) |
 | Backend | Node.js, Express 5, Socket.IO, Mongoose, JWT, bcrypt, Multer, Cloudinary, Swagger UI |
@@ -33,7 +33,7 @@
 
 ---
 
-## Cấu trúc thư mục
+## Folder structure
 
 ```
 Moji_RealtimeChatApp/
@@ -44,7 +44,7 @@ Moji_RealtimeChatApp/
 │   │   ├── routes/
 │   │   ├── middlewares/
 │   │   ├── socket/        # Socket.IO server + online users
-│   │   ├── libs/          # Kết nối MongoDB
+│   │   ├── libs/          # MongoDB connection
 │   │   ├── utils/
 │   │   ├── swagger.json
 │   │   └── server.js
@@ -65,17 +65,17 @@ Moji_RealtimeChatApp/
 
 ---
 
-## Yêu cầu
+## Requirements
 
-- Node.js 18+ (khuyến nghị LTS)
-- Tài khoản MongoDB (local hoặc Atlas)
-- Tài khoản [Cloudinary](https://cloudinary.com/) (upload ảnh / avatar)
+- Node.js 18+ (LTS recommended)
+- MongoDB account (local or Atlas)
+- [Cloudinary](https://cloudinary.com/) account (image / avatar upload)
 
 ---
 
-## Cài đặt & chạy local
+## Setup & run locally
 
-### 1. Clone repo
+### 1. Clone the repo
 
 ```bash
 git clone https://github.com/chickenitcode/Moji.git
@@ -87,12 +87,12 @@ cd Moji
 ```bash
 cd backend
 cp .env.example .env
-# Chỉnh các biến trong .env (xem bảng bên dưới)
+# Fill in the variables in .env (see table below)
 npm install
 npm run dev
 ```
 
-Server mặc định chạy tại `http://localhost:5001`  
+Server runs by default at `http://localhost:5001`
 Swagger: `http://localhost:5001/api-docs`
 
 ### 3. Frontend
@@ -103,27 +103,27 @@ npm install
 npm run dev
 ```
 
-App mặc định chạy tại `http://localhost:5173`
+App runs by default at `http://localhost:5173`
 
-> Frontend đã có `.env.development` trỏ tới `http://localhost:5001`. Khi chạy production build, Vite dùng `.env.production`.
+> Frontend's `.env.development` already points to `http://localhost:5001`. When building for production, Vite uses `.env.production`.
 
 ---
 
-## Biến môi trường
+## Environment variables
 
 ### Backend (`backend/.env`)
 
-| Biến | Mô tả |
+| Variable | Description |
 | --- | --- |
-| `PORT` | Cổng server (mặc định `5001`) |
-| `MONGODB_CONNECTIONSTRING` | Chuỗi kết nối MongoDB |
-| `CLIENT_URL` | Origin frontend (CORS), ví dụ `http://localhost:5173` |
-| `ACCESS_TOKEN_SECRET` | Secret ký JWT |
+| `PORT` | Server port (default `5001`) |
+| `MONGODB_CONNECTIONSTRING` | MongoDB connection string |
+| `CLIENT_URL` | Frontend origin (CORS), e.g. `http://localhost:5173` |
+| `ACCESS_TOKEN_SECRET` | JWT signing secret |
 | `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Cloudinary API secret |
 
-Ví dụ (placeholder — **không** commit secret thật):
+Example (placeholder — **do not** commit real secrets):
 
 ```env
 PORT=5001
@@ -144,7 +144,7 @@ VITE_API_URL=http://localhost:5001/api
 VITE_SOCKET_URL=http://localhost:5001/
 ```
 
-**Production** (`.env.production`): cập nhật URL backend đã deploy.
+**Production** (`.env.production`): update the deployed backend URL.
 
 ---
 
@@ -152,54 +152,54 @@ VITE_SOCKET_URL=http://localhost:5001/
 
 ### Backend
 
-| Lệnh | Mô tả |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Chạy với Nodemon |
-| `npm start` | Chạy production (`node src/server.js`) |
+| `npm run dev` | Run with Nodemon |
+| `npm start` | Run production (`node src/server.js`) |
 
 ### Frontend
 
-| Lệnh | Mô tả |
+| Command | Description |
 | --- | --- |
 | `npm run dev` | Vite dev server |
 | `npm run build` | Build TypeScript + Vite |
-| `npm run preview` | Preview bản build |
+| `npm run preview` | Preview build |
 | `npm run lint` | ESLint |
 
 ---
 
-## API tổng quan
+## API overview
 
-| Prefix | Mô tả | Auth |
+| Prefix | Description | Auth |
 | --- | --- | --- |
 | `/api/auth` | signup, signin, signout, refresh | Public |
 | `/api/users` | profile (`/me`), search, upload avatar | Protected |
-| `/api/friends` | danh sách bạn, lời mời (gửi / nhận / accept / decline) | Protected |
-| `/api/conversations` | tạo / lấy conversation, messages, mark seen | Protected |
-| `/api/messages` | gửi tin direct / group | Protected |
+| `/api/friends` | friend list, requests (send / receive / accept / decline) | Protected |
+| `/api/conversations` | create / get conversation, messages, mark seen | Protected |
+| `/api/messages` | send direct / group messages | Protected |
 
-Chi tiết request/response xem Swagger tại `/api-docs`.
+See Swagger at `/api-docs` for request/response details.
 
 ### Socket.IO
 
-- Kết nối có xác thực JWT
-- Sự kiện chính: `online-users`, `join-conversation`
-- Client tự join các room conversation khi kết nối
+- Connection is authenticated via JWT
+- Main events: `online-users`, `join-conversation`
+- Client auto-joins conversation rooms on connect
 
 ---
 
-## Luồng chính
+## Main flow
 
-1. Đăng ký / đăng nhập → nhận `accessToken` (+ refresh token cookie)
-2. Frontend lưu token, kết nối Socket.IO
-3. Tìm user → gửi lời mời kết bạn → accept
-4. Tạo conversation direct / group → gửi tin nhắn
-5. Tin mới đẩy realtime tới participants; unread / seen cập nhật theo conversation
+1. Sign up / sign in → receive `accessToken` (+ refresh token cookie)
+2. Frontend stores the token, connects Socket.IO
+3. Search for a user → send friend request → accept
+4. Create direct / group conversation → send messages
+5. New messages are pushed in realtime to participants; unread / seen status updates per conversation
 
 ---
 
-## Ghi chú
+## Notes
 
-- File `.env` nằm trong `.gitignore` — chỉ commit `.env.example` với giá trị mẫu.
-- `CLIENT_URL` trên backend phải khớp origin frontend để CORS và cookie hoạt động đúng.
-- Production frontend hiện trỏ backend trên Render (`moji-realtimechatapp-backend.onrender.com`).
+- The `.env` file is in `.gitignore` — only `.env.example` with sample values is committed.
+- Backend's `CLIENT_URL` must match the frontend origin for CORS and cookies to work correctly.
+- The production frontend currently points to the backend on Render (`moji-realtimechatapp-backend.onrender.com`).
